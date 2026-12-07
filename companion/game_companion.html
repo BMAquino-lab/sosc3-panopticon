@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="tl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ang Salamin at ang Tore — Isang Araw sa Los Baños (SOSC 3 Companion)</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 8.5mm 10.5mm;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        background: #171311;
+        color: #faf3e6;
+        font-family: 'Segoe UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        font-size: 8.4pt;
+        line-height: 1.33;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 100%;
+        background: linear-gradient(165deg, #231d1a 0%, #171311 65%, #1d1714 100%);
+        color: #faf3e6;
+        border: 1px solid rgba(230, 174, 79, 0.44);
+        border-radius: 6px;
+        padding: 9px 12px;
+      }
+
+      .masthead {
+        display: flex;
+        justify-content: space-between;
+        align-items: stretch;
+        gap: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1.5px solid rgba(230, 174, 79, 0.48);
+      }
+
+      .meta-kicker {
+        font-family: 'Consolas', monospace;
+        font-size: 7.05pt;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: #e6ae4f;
+        margin-bottom: 2px;
+      }
+
+      .main-title {
+        font-family: Georgia, 'Cormorant Garamond', serif;
+        font-size: 20pt;
+        font-weight: 700;
+        line-height: 1.04;
+        color: #faf3e6;
+      }
+
+      .subtitle {
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-size: 9.4pt;
+        color: #48b884;
+        margin-top: 2px;
+      }
+
+      .student-bar {
+        margin-top: 5px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        font-family: 'Consolas', monospace;
+        font-size: 7.15pt;
+        color: #c8bfaf;
+      }
+
+      .student-bar strong {
+        color: #faf3e6;
+      }
+
+      .qr-card {
+        width: 124px;
+        flex-shrink: 0;
+        background: rgba(23, 19, 17, 0.94);
+        border: 1px solid rgba(230, 174, 79, 0.55);
+        border-radius: 6px;
+        padding: 5px 6px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .qr-box {
+        width: 68px;
+        height: 68px;
+        background: #ffffff;
+        padding: 3px;
+        border-radius: 4px;
+      }
+
+      .qr-box svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .qr-label {
+        margin-top: 3px;
+        font-family: 'Consolas', monospace;
+        font-size: 6.1pt;
+        color: #e6ae4f;
+        word-break: break-all;
+        line-height: 1.15;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1.02fr 1fr;
+        gap: 9px;
+        margin-top: 8px;
+      }
+
+      .panel {
+        background: rgba(23, 19, 17, 0.78);
+        border: 1px solid rgba(230, 174, 79, 0.25);
+        border-radius: 5px;
+        padding: 7px 9px;
+      }
+
+      .sec-title {
+        font-family: 'Consolas', monospace;
+        font-size: 7.4pt;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #e6ae4f;
+        border-bottom: 1px solid rgba(230, 174, 79, 0.28);
+        padding-bottom: 3px;
+        margin-bottom: 5px;
+      }
+
+      p {
+        margin-bottom: 4.2px;
+        color: #f2eadc;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      .endings-list {
+        list-style: none;
+        display: grid;
+        gap: 4px;
+        margin-top: 4px;
+      }
+
+      .ending-item {
+        background: rgba(250, 243, 230, 0.035);
+        border-left: 2.5px solid #e6ae4f;
+        padding: 3px 6px;
+        font-size: 7.6pt;
+      }
+
+      .ending-item.terracotta {
+        border-left-color: #d96b6b;
+      }
+
+      .ending-item.emerald {
+        border-left-color: #48b884;
+      }
+
+      .ending-item strong {
+        color: #faf3e6;
+      }
+
+      .co-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 7.35pt;
+      }
+
+      .co-table th,
+      .co-table td {
+        border-bottom: 1px solid rgba(250, 243, 230, 0.08);
+        padding: 3.3px 4px;
+        vertical-align: top;
+        text-align: left;
+      }
+
+      .co-table th {
+        font-family: 'Consolas', monospace;
+        font-size: 6.8pt;
+        color: #e6ae4f;
+        text-transform: uppercase;
+      }
+
+      .co-badge {
+        display: inline-block;
+        background: rgba(230, 174, 79, 0.16);
+        border: 1px solid rgba(230, 174, 79, 0.52);
+        color: #e6ae4f;
+        font-family: 'Consolas', monospace;
+        font-size: 6.9pt;
+        font-weight: 700;
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+
+      .bib-section {
+        margin-top: 8px;
+        background: rgba(23, 19, 17, 0.78);
+        border: 1px solid rgba(230, 174, 79, 0.25);
+        border-radius: 5px;
+        padding: 7px 9px;
+      }
+
+      .bib-cols {
+        column-count: 2;
+        column-gap: 14px;
+        font-size: 6.95pt;
+        line-height: 1.27;
+        color: #ded5c7;
+      }
+
+      .bib-cols li {
+        margin-bottom: 2.2px;
+        margin-left: 14px;
+        break-inside: avoid;
+      }
+
+      .footer-note {
+        margin-top: 6px;
+        display: flex;
+        justify-content: space-between;
+        font-family: 'Consolas', monospace;
+        font-size: 6.8pt;
+        color: #c8bfaf;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div>
+          <div class="meta-kicker">
+            University of the Philippines Los Ba&ntilde;os &middot; Dept. of Social Sciences &middot; SOSC 3 (1st Sem 2026&ndash;2027) Sec. B
+          </div>
+          <h1 class="main-title">Ang Salamin at ang Tore</h1>
+          <div class="subtitle">
+            Isang Araw sa Los Ba&ntilde;os &middot; Hand-Painted Gouache Interactive Visual Novel sa Tagalog
+          </div>
+          <div class="student-bar">
+            <span><strong>Student:</strong> Brian Aquino (BSCS, baaquino2@up.edu.ph)</span>
+            <span><strong>Instructor:</strong> Asst. Prof. Maria Victoria C. Rodriguez</span>
+            <span><strong>Submitted:</strong> December 7, 2026</span>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-box">__QR_SVG__</div>
+          <div class="qr-label">Scan / Play Visual Novel<br />bmaquino-lab.github.io/sosc3-panopticon</div>
+        </div>
+      </header>
+
+      <section class="main-grid">
+        <div style="display: flex; flex-direction: column; gap: 7px;">
+          <article class="panel">
+            <h2 class="sec-title">Artist&apos;s Statement (Simple Tagalog Story + SOSC 3 Core)</h2>
+            <p>
+              Bilang estudyante ng BS Computer Science sa UPLB, ginawa kong isang malinis at madaling
+              sundang <strong>12-scene hand-painted gouache visual novel</strong> ang mga aralin sa
+              SOSC 3. Sa halip na mabibigat na lektura, sinusundan ng manlalaro ang <strong>isang
+              ordinaryong araw ni Miguel sa Los Ba&ntilde;os</strong>&mdash;binubuo ng 3 desisyon
+              (6:40 AM sa dorm mirror, 9:15 AM sa pasilyo kasama si Sam, at 10:30 PM sa telepono),
+              6 agarang bunga, at 3 magkakaibang umaga, na may natural na boses-Tagalog.
+            </p>
+            <p>
+              Nasa loob ng <strong>SOSC 3 Notes (Prof)</strong> ang kumpletong gabay para sa
+              ebalwasyon: <strong>Story &rarr; SOSC 3 Breakdown</strong>, <strong>18 Field
+              Notes</strong>, <strong>CO1&ndash;CO4 Matrix + 22 References</strong>, at
+              <strong>12-Scene Grader Jump</strong>.
+            </p>
+          </article>
+
+          <article class="panel">
+            <h2 class="sec-title">Isang Araw sa Los Ba&ntilde;os &middot; 3 Desisyon &middot; 3 Wakas</h2>
+            <p style="font-size: 7.5pt; color: #eae2d4;">
+              <strong>1. 6:40 AM (Dorm Mirror):</strong> Suotin ang gusto ko vs. Magpalit ng safe hoodie
+              &middot; <strong>2. 9:15 AM (UPLB Walkway):</strong> Magsalita para kay Sam vs. Yumuko
+              &middot; <strong>3. 10:30 PM (Night Phone):</strong> Piliin ang totoo at huminga vs.
+              Itago at sumunod sa tahimik.
+            </p>
+            <ul class="endings-list">
+              <li class="ending-item terracotta">
+                <strong>Wakas 1 &mdash; Ang Sariling Guwardiya (0 Tapang):</strong> Balik sa parehong
+                salamin; nanaig ang internalized Panopticon (Foucault) at OBC self-policing (McKinley &amp; Manne).
+              </li>
+              <li class="ending-item">
+                <strong>Wakas 2 &mdash; Hanggang &ldquo;Okay Lang&rdquo; (1 Tapang):</strong> Payapa sa
+                campus bench basta hindi kumokontra; halimbawa ng homonormativity at conditional tolerance (Duggan).
+              </li>
+              <li class="ending-item emerald">
+                <strong>Wakas 3 &mdash; Bagong Salamin (2&ndash;3 Tapang):</strong> Umaga sa Freedom Park
+                kasama si Sam sa tapat ng Mt. Makiling; parrhesia at emancipatory praxis (Coloma, Roces, Miller, Goetz).
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="panel">
+          <h2 class="sec-title">Course Outcomes Alignment Matrix (CO1&ndash;CO4)</h2>
+          <table class="co-table">
+            <thead>
+              <tr>
+                <th style="width: 38px;">Outcome</th>
+                <th>SOSC 3 Learning Focus &amp; Interactive Story Mapping</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="co-badge">CO1</span></td>
+                <td>
+                  <strong>Differentiate Sex, Gender &amp; Sexuality:</strong> Eksena 1 (6:40 AM Dorm
+                  Mirror, 01/01a/01b): Foucault Panopticon (Quiz 4), McKinley &amp; Hyde OBC, West &amp;
+                  Zimmerman <em>Doing Gender</em>, UP SOGIESC Primer (2022), at David Reimer.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="co-badge">CO2</span></td>
+                <td>
+                  <strong>Socio-Historical Construction (PH &amp; Global):</strong> Eksena 2 &amp; Wakas 2:
+                  Pre-1565 Babaylan/Asog at <em>Bontoc minamagkit</em> (Eviota, Nanda, Villarta, Josef),
+                  Eve/Mary dichotomy (Aguilar 1998), Marx &amp; Gramsci, Connell, Goffman, at Duggan.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="co-badge">CO3</span></td>
+                <td>
+                  <strong>Patriarchal Institutions &amp; Feminist Lenses:</strong> Eksena 2&ndash;3
+                  (9:15 AM Hallway &amp; 10:30 PM Phone): 6 haligi ni Walby (<em>Negros pakyaw</em>,
+                  VAWC), Kate Manne <em>Down Girl</em>, Chemaly, Darna vs. Zsazsa Zaturnnah, at 5 feminisms.
+                </td>
+              </tr>
+              <tr>
+                <td><span class="co-badge">CO4</span></td>
+                <td>
+                  <strong>Emancipatory Praxis &amp; Reflection:</strong> Eksena 3A &amp; 3 Earned Endings:
+                  <em>parrhesia</em> (Coloma 2013), PH women&apos;s movements (Roces 2010), Sexual
+                  Citizenship (Miller et al. 2015), Gender Justice (Goetz 2007), at BSCS Activity 5 praxis.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="bib-section">
+        <h2 class="sec-title">Verified SOSC 3 Bibliography (All 22 Course Texts Embedded Inside &ldquo;SOSC 3 Notes&rdquo;)</h2>
+        <ol class="bib-cols">
+          <li>Aguilar, D. D. (1998). <em>The Social Construction of the Filipino Woman</em>. Toward a Nationalist Feminism.</li>
+          <li>Chemaly, S. (2018). <em>Rage Becomes Her: The Power of Women&apos;s Anger</em>. Atria Books.</li>
+          <li>Coloma, R. S. (2013). Ladlad and Parrhesiastic Pedagogy. <em>Curriculum Inquiry</em>, 43(4), 493&ndash;511.</li>
+          <li>Connell, R. W. (1987/2005). <em>Gender and Power</em> &amp; <em>Masculinities</em>. Polity / UC Press.</li>
+          <li>Duggan, L. (2002). The New Homonormativity. <em>Materializing Democracy</em>. Duke UP.</li>
+          <li>Eviota, E. U. (1992). <em>The Political Economy of Gender</em> (Ch. III: Pre-colonial Sexuality). Zed.</li>
+          <li>Foucault, M. (1975/1995). <em>Discipline and Punish</em> (&ldquo;Panopticism&rdquo;). SOSC 3 Quiz 4.</li>
+          <li>Goetz, A. M. (2007). <em>Gender Justice, Citizenship and Entitlements</em>. IDRC / Zubaan.</li>
+          <li>Goffman, E. (1963). <em>Stigma: Notes on the Management of Spoiled Identity</em>. Prentice-Hall.</li>
+          <li>Josef. <em>Bontoc Minamagkit</em> (SOSC 3 Indigenous Gender Socialization Syllabus Reader).</li>
+          <li>Manne, K. (2018). <em>Down Girl: The Logic of Misogyny</em>. Oxford University Press.</li>
+          <li>McKinley, N. M., &amp; Hyde, J. S. (1996). Objectified Body Consciousness. <em>Psych. of Women Q.</em>, 20(2).</li>
+          <li>Miller, A. M., et al. (2015). Sexual Rights as Human Rights / Sexual Citizenship. <em>Global Public Health</em>.</li>
+          <li>Mitchell, Hartmann, Young, &amp; Jaggar. Feminist Theoretical Perspectives (Marxist/Radical/Socialist).</li>
+          <li>Nanda, S. <em>Gender Diversity: Cross-Cultural Variations</em>. SOSC 3 Course Reader.</li>
+          <li>Roces, M. (2010). <em>Women&apos;s Movements and the Filipina, 1986&ndash;2008</em>. Univ. of Hawai&lsquo;i Press.</li>
+          <li>UP CWGS / CHR (2022). <em>SOGIESC Primer</em> &amp; Chap. 5 David Reimer Case Study.</li>
+          <li>Villarta, F. (2020). <em>The Gender-Fluid History of the Philippines</em>; Darna &amp; Zsazsa Zaturnnah readings.</li>
+          <li>Walby, S. (1990). <em>Theorizing Patriarchy</em> (Negros <em>pakyaw</em> &amp; PH VAWC). Basil Blackwell.</li>
+          <li>West, C., &amp; Zimmerman, D. H. (1987). Doing Gender. <em>Gender &amp; Society</em>, 1(2), 125&ndash;151.</li>
+        </ol>
+      </section>
+
+      <footer class="footer-note">
+        <span>Grader Navigation: Open &ldquo;SOSC 3 Notes (Prof)&rdquo; &rarr; 4 Tabs (Story Breakdown, 18 Notes, CO1&ndash;CO4 &amp; 22 Refs, 12-Scene Grader Jump).</span>
+        <span>SOSC 3 Section B &middot; Page 1 of 1</span>
+      </footer>
+    </div>
+  </body>
+</html>

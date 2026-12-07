@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.log
+.vite
+.chrome-pdf-tmp
+scripts/_smoke_*
+scripts/*.wav
+companion/*.rendered.html
+companion/_qa_*
+qa_screenshots

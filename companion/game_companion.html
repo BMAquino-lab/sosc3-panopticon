@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Ang Salamin at ang Tore — SOSC 3 Creative Work Companion</title>
+    <title>Ang Salamin at ang Tore — SOSC 3 Creative Work</title>
     <style>
       @page {
         size: A4 portrait;
-        margin: 10.5mm 13.5mm;
+        margin: 14mm 16mm;
       }
 
       * {
@@ -21,72 +21,85 @@
         background: #ffffff;
         color: #1c1917;
         font-family: 'Segoe UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        font-size: 9pt;
-        line-height: 1.38;
+        font-size: 11pt;
+        line-height: 1.5;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
-      .sheet {
+      .page {
         width: 100%;
-        background: #ffffff;
+        min-height: 258mm;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .page-1 {
+        break-after: page;
+        page-break-after: always;
       }
 
       .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 16px;
-        padding-bottom: 8px;
+        padding-bottom: 12px;
         border-bottom: 1.5pt solid #7b1113;
       }
 
       .course-line {
-        font-size: 8.2pt;
+        font-size: 9.5pt;
         color: #7b1113;
         font-weight: 600;
-        letter-spacing: 0.02em;
-        margin-bottom: 2px;
+        margin-bottom: 4px;
       }
 
       h1 {
         font-family: Georgia, 'Times New Roman', serif;
-        font-size: 19.5pt;
+        font-size: 25pt;
         font-weight: 700;
-        line-height: 1.08;
+        line-height: 1.1;
         color: #1c1917;
       }
 
       .subtitle {
         font-family: Georgia, 'Times New Roman', serif;
         font-style: italic;
-        font-size: 10pt;
+        font-size: 12pt;
         color: #57534e;
-        margin-top: 2px;
+        margin-top: 3px;
       }
 
       .meta {
-        margin-top: 5px;
-        font-size: 8.4pt;
+        margin-top: 9px;
+        font-size: 10pt;
         color: #44403c;
-        line-height: 1.35;
+        line-height: 1.45;
       }
 
-      .meta span {
-        display: inline-block;
-        margin-right: 12px;
+      /* Non-technical professor open & play box */
+      .open-box {
+        margin-top: 16px;
+        background: #faf8f5;
+        border: 1pt solid #e5dfd5;
+        border-radius: 6px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
       }
 
-      .qr-wrap {
-        width: 120px;
+      .qr-col {
+        width: 112px;
         flex-shrink: 0;
         text-align: center;
       }
 
       .qr-box {
-        width: 64px;
-        height: 64px;
+        width: 88px;
+        height: 88px;
         margin: 0 auto;
+        background: #ffffff;
+        padding: 3px;
+        border: 0.75pt solid #e5dfd5;
+        border-radius: 4px;
       }
 
       .qr-box svg {
@@ -96,147 +109,158 @@
       }
 
       .qr-caption {
-        margin-top: 3px;
-        font-size: 7.4pt;
+        margin-top: 4px;
+        font-size: 8.5pt;
         color: #57534e;
-        line-height: 1.2;
+        line-height: 1.25;
       }
 
-      .qr-link {
-        display: inline-block;
-        margin-top: 1px;
-        font-size: 7.5pt;
+      .steps-col h2 {
+        margin-bottom: 7px;
+        border: none;
+        padding: 0;
+      }
+
+      .open-steps {
+        margin-left: 18px;
+        font-size: 10.6pt;
+        line-height: 1.5;
+        color: #292524;
+      }
+
+      .open-steps li {
+        margin-bottom: 4px;
+      }
+
+      .open-link {
         color: #7b1113;
-        font-weight: 600;
+        font-weight: 700;
         text-decoration: underline;
-        white-space: nowrap;
+        word-break: break-word;
       }
 
       section {
-        margin-top: 9.5px;
+        margin-top: 16px;
       }
 
       h2 {
         font-family: Georgia, 'Times New Roman', serif;
-        font-size: 10.5pt;
+        font-size: 13pt;
         font-weight: 700;
         color: #7b1113;
-        padding-bottom: 2.5px;
+        padding-bottom: 4px;
         border-bottom: 0.75pt solid #e7e5e4;
-        margin-bottom: 5px;
+        margin-bottom: 9px;
       }
 
       .intro {
-        font-size: 9pt;
+        font-size: 11pt;
         color: #292524;
+        line-height: 1.52;
       }
 
-      .two-col {
+      /* Visual 3-card gouache grids */
+      .visual-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-        position: relative;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
       }
 
-      .col-divider {
-        border-right: 0.75pt solid #e7e5e4;
-        padding-right: 14px;
+      .scene-card {
+        border: 0.75pt solid #e7e5e4;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #ffffff;
       }
 
-      .story-list {
-        list-style: none;
-        display: grid;
-        gap: 4.5px;
-        font-size: 8.5pt;
+      .scene-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
       }
 
-      .story-list li {
-        color: #292524;
+      .scene-body {
+        padding: 8px 10px 9px;
       }
 
-      .story-list strong {
+      .scene-time {
+        font-size: 8.8pt;
+        font-weight: 700;
+        color: #7b1113;
+        margin-bottom: 2px;
+      }
+
+      .scene-title {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 10.8pt;
+        font-weight: 700;
         color: #1c1917;
+        line-height: 1.2;
+        margin-bottom: 3px;
       }
 
-      .muted {
-        color: #57534e;
-        font-size: 8.1pt;
+      .scene-desc {
+        font-size: 9.5pt;
+        line-height: 1.38;
+        color: #44403c;
       }
 
+      /* Page 2 Course Outcomes big airy table */
       .co-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 8.4pt;
-        margin-top: 2px;
+        font-size: 10.2pt;
+        line-height: 1.45;
       }
 
       .co-table th,
       .co-table td {
         border-bottom: 0.75pt solid #e7e5e4;
-        padding: 4.2px 6px 4.2px 0;
+        padding: 8px 10px 8px 0;
         vertical-align: top;
         text-align: left;
       }
 
       .co-table th {
-        font-size: 7.8pt;
+        font-size: 9.2pt;
         font-weight: 600;
         color: #57534e;
         border-bottom: 1pt solid #d6d3d1;
+        padding-bottom: 5px;
       }
 
       .co-code {
         font-weight: 700;
         color: #7b1113;
         white-space: nowrap;
-        width: 40px;
+        width: 52px;
       }
 
       .co-scene {
-        width: 155px;
-        padding-right: 10px !important;
-        color: #1c1917;
+        width: 168px;
         font-weight: 600;
+        color: #1c1917;
       }
 
-      .grader-note {
-        background: #fafaf9;
-        border-left: 2.5pt solid #7b1113;
-        padding: 6px 10px;
-        font-size: 8.4pt;
+      .tip-box {
+        margin-top: 16px;
+        background: #faf8f5;
+        border-left: 3pt solid #7b1113;
+        padding: 11px 14px;
+        font-size: 10.4pt;
+        line-height: 1.5;
         color: #292524;
-        margin-top: 9.5px;
-      }
-
-      .readings-list {
-        column-count: 2;
-        column-gap: 18px;
-        font-size: 7.85pt;
-        line-height: 1.33;
-        color: #44403c;
-        margin-left: 15px;
-      }
-
-      .readings-list li {
-        margin-bottom: 2.2px;
-        break-inside: avoid;
-      }
-
-      .readings-note {
-        margin-top: 3.5px;
-        font-size: 7.8pt;
-        font-style: italic;
-        color: #57534e;
       }
 
       footer {
-        margin-top: 9px;
-        padding-top: 5px;
+        margin-top: auto;
+        padding-top: 10px;
         border-top: 0.75pt solid #e7e5e4;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 7.8pt;
+        font-size: 9.2pt;
         color: #57534e;
       }
 
@@ -248,143 +272,168 @@
     </style>
   </head>
   <body>
-    <main class="sheet">
+    <!-- PAGE 1: WELCOME, HOW TO OPEN & THE 3 STORY MOMENTS -->
+    <div class="page page-1">
       <header class="header">
-        <div>
-          <div class="course-line">
-            University of the Philippines Los Ba&ntilde;os &middot; Department of Social Sciences &middot; SOSC 3 (1st Sem 2026&ndash;2027), Section B
-          </div>
-          <h1>Ang Salamin at ang Tore</h1>
-          <div class="subtitle">Isang Araw sa Los Ba&ntilde;os &mdash; An Interactive Tagalog Visual Novel</div>
-          <div class="meta">
-            <span><strong>Student:</strong> Brian Aquino (BS Computer Science, baaquino2@up.edu.ph)</span><br />
-            <span><strong>Instructor:</strong> Asst. Prof. Maria Victoria C. Rodriguez</span>
-            <span><strong>Submitted:</strong> December 7, 2026</span>
-          </div>
+        <div class="course-line">
+          University of the Philippines Los Ba&ntilde;os &middot; SOSC 3 (1st Sem 2026&ndash;2027), Section B
         </div>
-
-        <div class="qr-wrap">
-          <div class="qr-box">__QR_SVG__</div>
-          <div class="qr-caption">Scan or click link to open</div>
-          <a class="qr-link" href="https://bmaquino-lab.github.io/sosc3-panopticon/">
-            Play Web App &rarr;
-          </a>
+        <h1>Ang Salamin at ang Tore</h1>
+        <div class="subtitle">Isang Araw sa Los Ba&ntilde;os &mdash; An Interactive Tagalog Story</div>
+        <div class="meta">
+          <strong>Student:</strong> Brian Aquino (BS Computer Science, baaquino2@up.edu.ph)<br />
+          <strong>Instructor:</strong> Asst. Prof. Maria Victoria C. Rodriguez &nbsp;&middot;&nbsp;
+          <strong>Submitted:</strong> December 7, 2026
         </div>
       </header>
 
+      <div class="open-box">
+        <div class="qr-col">
+          <div class="qr-box">__QR_SVG__</div>
+          <div class="qr-caption">Or scan with a<br />phone camera</div>
+        </div>
+        <div class="steps-col">
+          <h2>How to Open &amp; Watch (Takes ~3 Minutes)</h2>
+          <ol class="open-steps">
+            <li>
+              Click this link:<br />
+              <a class="open-link" href="https://bmaquino-lab.github.io/sosc3-panopticon/">
+                https://bmaquino-lab.github.io/sosc3-panopticon/
+              </a>
+            </li>
+            <li>Turn on your speakers &mdash; every scene is narrated in simple Tagalog.</li>
+            <li>Click <strong>&ldquo;Simulan ang Araw ni Miguel&rdquo;</strong> and pick <strong>A</strong> or <strong>B</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
       <section>
-        <h2>About the Creative Work</h2>
+        <h2>Tungkol sa Kuwento</h2>
         <p class="intro">
-          Sa proyektong ito, ginawa kong simpleng interactive story sa Tagalog ang mga pangunahing aral sa SOSC 3.
-          Susundan ng manlalaro si Miguel, isang estudyante sa UPLB, sa loob ng isang ordinaryong araw&mdash;mula sa
-          pagharap niya sa salamin sa dorm, sa pasilyo ng klase kasama si Sam, hanggang sa mga paalala sa telepono
-          kinagabihan. Bawat simpleng pasya niya ang humuhubog kung paano siya haharap kinabukasan.
+          Sa halip na mahabang essay, ginawa kong simpleng interactive story ang mga aralin sa SOSC 3.
+          Susundan natin si <strong>Miguel</strong>, isang estudyante sa UPLB, sa tatlong ordinaryong tagpo
+          sa loob ng isang araw &mdash; mula pagharap niya sa salamin hanggang kinagabihan.
         </p>
       </section>
 
-      <section class="two-col">
-        <div class="col-divider">
-          <h2>Three Everyday Choices</h2>
-          <ul class="story-list">
-            <li>
-              <strong>1. Morning at the Dorm Mirror (6:40 AM):</strong><br />
-              Wear what feels true to you, or switch to a plain gray hoodie to avoid unwanted attention.
-            </li>
-            <li>
-              <strong>2. Campus Walkway with Sam (9:15 AM):</strong><br />
-              Stand beside a classmate being mocked, or keep your head down and walk past quietly.
-            </li>
-            <li>
-              <strong>3. Late-Night Dorm Room (10:30 PM):</strong><br />
-              Put the phone down and open the window to breathe, or turn off the light and hide what you feel.
-            </li>
-          </ul>
-        </div>
+      <section>
+        <h2>Isang Araw ni Miguel: Three Everyday Choices</h2>
+        <div class="visual-grid">
+          <article class="scene-card">
+            <img src="__IMG_01__" alt="6:40 AM Dorm Mirror" />
+            <div class="scene-body">
+              <div class="scene-time">1. 6:40 AM &middot; Dorm Mirror</div>
+              <div class="scene-title">Getting Dressed</div>
+              <p class="scene-desc">Wear what feels true to you, or switch to a plain hoodie to blend in?</p>
+            </div>
+          </article>
 
-        <div>
-          <h2>Three Earned Endings</h2>
-          <ul class="story-list">
-            <li>
-              <strong>Wakas 1: Ang Sariling Guwardiya</strong> <span class="muted">(0 courageous choices)</span><br />
-              Back alone at the same mirror. Without anyone else in the room, fear of judgment becomes your own jailer.
-            </li>
-            <li>
-              <strong>Wakas 2: Hanggang &ldquo;Okay Lang&rdquo;</strong> <span class="muted">(1 courageous choice)</span><br />
-              Accepted peacefully on campus only as long as you stay polite, quiet, and avoid pushing back.
-            </li>
-            <li>
-              <strong>Wakas 3: Bagong Salamin</strong> <span class="muted">(2&ndash;3 courageous choices)</span><br />
-              Morning sunlight at UPLB Freedom Park with Sam: recognizing that social boxes are human-made and changeable.
-            </li>
-          </ul>
+          <article class="scene-card">
+            <img src="__IMG_02__" alt="9:15 AM Campus Walkway" />
+            <div class="scene-body">
+              <div class="scene-time">2. 9:15 AM &middot; Walkway</div>
+              <div class="scene-title">Seeing Sam Mocked</div>
+              <p class="scene-desc">Stand beside a classmate being teased, or walk past quietly?</p>
+            </div>
+          </article>
+
+          <article class="scene-card">
+            <img src="__IMG_03__" alt="10:30 PM Night Phone" />
+            <div class="scene-body">
+              <div class="scene-time">3. 10:30 PM &middot; Night Phone</div>
+              <div class="scene-title">Noise Before Sleep</div>
+              <p class="scene-desc">Put down the phone and breathe, or turn off the light and hide?</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        <span>Ang Salamin at ang Tore &middot; Brian Aquino (UPLB)</span>
+        <span>Page 1 of 2</span>
+      </footer>
+    </div>
+
+    <!-- PAGE 2: THREE POSSIBLE ENDINGS & SIMPLE SOSC 3 GUIDE -->
+    <div class="page">
+      <section style="margin-top: 0;">
+        <h2>Kinabukasan (7:00 AM): Three Possible Endings</h2>
+        <div class="visual-grid">
+          <article class="scene-card">
+            <img src="__IMG_END1__" alt="Wakas 1: Ang Sariling Guwardiya" />
+            <div class="scene-body">
+              <div class="scene-time">Wakas 1 &middot; 0 Courage</div>
+              <div class="scene-title">Ang Sariling Guwardiya</div>
+              <p class="scene-desc">Back alone at the mirror. Fear becomes your own jailer (Foucault).</p>
+            </div>
+          </article>
+
+          <article class="scene-card">
+            <img src="__IMG_END2__" alt="Wakas 2: Hanggang Okay Lang" />
+            <div class="scene-body">
+              <div class="scene-time">Wakas 2 &middot; 1 Courage</div>
+              <div class="scene-title">Hanggang &ldquo;Okay Lang&rdquo;</div>
+              <p class="scene-desc">Accepted only while staying polite and quiet (Duggan).</p>
+            </div>
+          </article>
+
+          <article class="scene-card">
+            <img src="__IMG_END3__" alt="Wakas 3: Bagong Salamin" />
+            <div class="scene-body">
+              <div class="scene-time">Wakas 3 &middot; 2&ndash;3 Courage</div>
+              <div class="scene-title">Bagong Salamin</div>
+              <p class="scene-desc">Freedom Park morning with Sam: building a freer space (Coloma, Roces).</p>
+            </div>
+          </article>
         </div>
       </section>
 
       <section>
-        <h2>Course Outcomes &amp; Theory Guide</h2>
+        <h2>How the Story Connects to SOSC 3</h2>
         <table class="co-table">
           <thead>
             <tr>
               <th>CO</th>
-              <th>Where It Appears in the Story</th>
-              <th>Connected Course Readings</th>
+              <th>Story Moment</th>
+              <th>Course Concepts &amp; Readings</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="co-code">CO1</td>
-              <td class="co-scene">6:40 AM Dorm Mirror</td>
-              <td>Foucault (<em>Panopticon</em>), McKinley &amp; Hyde (Objectified Body Consciousness), West &amp; Zimmerman (<em>Doing Gender</em>), UP SOGIESC Primer (2022), David Reimer Case Study.</td>
+              <td class="co-scene">Dorm Mirror (6:40 AM)</td>
+              <td>Foucault (<em>Panopticon</em>), McKinley &amp; Hyde (Body Surveillance), West &amp; Zimmerman (<em>Doing Gender</em>), UP SOGIESC Primer, David Reimer.</td>
             </tr>
             <tr>
               <td class="co-code">CO2</td>
-              <td class="co-scene">9:15 AM Walkway &amp; Wakas 2</td>
-              <td>Eviota (1992 Pre-colonial <em>babaylan</em>), Nanda, Villarta (2020), Josef (<em>Bontoc minamagkit</em>), Aguilar (<em>Maria Clara</em>), Marx, Gramsci, Connell, Goffman, Duggan (<em>Homonormativity</em>).</td>
+              <td class="co-scene">Walkway &amp; Wakas 2</td>
+              <td>Pre-colonial <em>babaylan</em> (Eviota, Nanda, Villarta), <em>Bontoc minamagkit</em> (Josef), Aguilar (<em>Maria Clara</em>), Marx, Gramsci, Connell, Goffman, Duggan.</td>
             </tr>
             <tr>
               <td class="co-code">CO3</td>
-              <td class="co-scene">9:15 AM Hallway &amp; 10:30 PM Phone</td>
-              <td>Walby (Six Structures of Patriarchy; Negros <em>pakyaw</em>; VAWC), Kate Manne (<em>Down Girl</em>), Chemaly (2018), <em>Darna</em> &amp; <em>Zsazsa Zaturnnah</em>, Five Feminist Lenses.</td>
+              <td class="co-scene">Hallway &amp; Night Phone</td>
+              <td>Walby (Six Structures of Patriarchy), Kate Manne (<em>Down Girl</em>), Chemaly, <em>Darna</em> vs. <em>Zsazsa Zaturnnah</em>, Five Feminist Lenses.</td>
             </tr>
             <tr>
               <td class="co-code">CO4</td>
-              <td class="co-scene">10:30 PM Window &amp; 3 Endings</td>
-              <td>Coloma (2013 <em>Parrhesia</em>), Roces (PH Women&apos;s Movements), Miller et al. (Sexual Citizenship), Goetz (Gender Justice), UPLB BSCS Activity 5 Reflection.</td>
+              <td class="co-scene">Window &amp; 3 Endings</td>
+              <td>Coloma (<em>Parrhesia</em>), Roces (PH Women&apos;s Movements), Miller et al. (Sexual Citizenship), Goetz (Gender Justice), UPLB BSCS Reflection.</td>
             </tr>
           </tbody>
         </table>
       </section>
 
-      <div class="grader-note">
-        <strong>Guide for Prof. Rodriguez:</strong> Inside the web app, click <strong>SOSC 3 Notes (Prof)</strong> in
-        the top-right corner for a visual scene-by-scene breakdown, all <strong>18 Field Notes</strong> (with a one-click
-        unlock button), the complete list of <strong>22 course references</strong>, and a visual thumbnail menu to jump
-        directly to any of the <strong>12 scenes</strong>.
+      <div class="tip-box">
+        <strong>Helpful Tip for Prof. Rodriguez:</strong> If you want to view any scene directly without playing
+        from the start, click the gold <strong>&ldquo;SOSC 3 Notes (Prof)&rdquo;</strong> button in the top-right
+        corner of the screen. Inside, you will find a picture menu of all 12 scenes, 18 short Field Notes, and the
+        complete list of 22 course references.
       </div>
-
-      <section>
-        <h2>Core Syllabus Readings</h2>
-        <ol class="readings-list">
-          <li>Aguilar, D. D. (1998). <em>The Social Construction of the Filipino Woman</em>. Giraffe Books.</li>
-          <li>Coloma, R. S. (2013). Ladlad and Parrhesiastic Pedagogy. <em>Curriculum Inquiry</em>, 43(4), 493&ndash;511.</li>
-          <li>Connell, R. W. (1987/2005). <em>Gender and Power</em> &amp; <em>Masculinities</em>. Polity / UC Press.</li>
-          <li>Duggan, L. (2002). The New Homonormativity. <em>Materializing Democracy</em>. Duke UP.</li>
-          <li>Eviota, E. U. (1992). <em>The Political Economy of Gender</em> (Ch. III). Zed Books.</li>
-          <li>Foucault, M. (1975/1995). <em>Discipline and Punish</em> (&ldquo;Panopticism&rdquo;). Vintage.</li>
-          <li>Goetz, A. M. (2007). <em>Gender Justice, Citizenship and Entitlements</em>. IDRC / Zubaan.</li>
-          <li>Manne, K. (2018). <em>Down Girl: The Logic of Misogyny</em>. Oxford University Press.</li>
-          <li>McKinley, N. M., &amp; Hyde, J. S. (1996). Objectified Body Consciousness. <em>Psych. of Women Q.</em>, 20(2).</li>
-          <li>Walby, S. (1990). <em>Theorizing Patriarchy</em>. Basil Blackwell.</li>
-        </ol>
-        <p class="readings-note">
-          All 22 full citations (including Chemaly, Goffman, Josef, Miller et al., Mitchell et al., Nanda, Roces, UP CWGS SOGIESC Primer, Villarta, and West &amp; Zimmerman) are included in the in-app Notes drawer.
-        </p>
-      </section>
 
       <footer>
         <a href="https://bmaquino-lab.github.io/sosc3-panopticon/">https://bmaquino-lab.github.io/sosc3-panopticon/</a>
-        <span>SOSC 3 Section B &middot; Page 1 of 1</span>
+        <span>SOSC 3 Section B &middot; Page 2 of 2</span>
       </footer>
-    </main>
+    </div>
   </body>
 </html>

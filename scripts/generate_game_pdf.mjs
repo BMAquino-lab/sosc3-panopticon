@@ -18,15 +18,32 @@ function countPdfPages(pdfBuffer) {
   return matches ? matches.length : 0;
 }
 
+function imgUrl(filename) {
+  return pathToFileURL(path.join(ROOT, 'public', 'media', 'vn', filename)).href;
+}
+
 async function main() {
   const template = fs.readFileSync(TEMPLATE_PATH, 'utf8');
   const qrSvg = await QRCode.toString(TARGET_URL, {
     type: 'svg',
     margin: 1,
-    color: { dark: '#09080A', light: '#FFFFFF' },
+    color: { dark: '#1C1917', light: '#FFFFFF' },
   });
 
-  const html = template.replace('__QR_SVG__', qrSvg);
+  const replacements = {
+    __QR_SVG__: qrSvg,
+    __IMG_01__: imgUrl('01_dorm_mirror.jpg'),
+    __IMG_02__: imgUrl('02_hallway.jpg'),
+    __IMG_03__: imgUrl('03_night_phone.jpg'),
+    __IMG_END1__: imgUrl('04_end_trapped.jpg'),
+    __IMG_END2__: imgUrl('04_end_middle.jpg'),
+    __IMG_END3__: imgUrl('04_end_free.jpg'),
+  };
+
+  let html = template;
+  for (const [token, val] of Object.entries(replacements)) {
+    html = html.replaceAll(token, val);
+  }
   fs.writeFileSync(RENDERED_HTML, html, 'utf8');
 
   const fileUrl = pathToFileURL(RENDERED_HTML).href;
@@ -35,6 +52,7 @@ async function main() {
     '--headless=new',
     '--disable-gpu',
     '--no-sandbox',
+    '--allow-file-access-from-files',
     '--no-pdf-header-footer',
     `--print-to-pdf=${PDF_OUT}`,
     fileUrl,
@@ -48,6 +66,7 @@ async function main() {
     '--headless=new',
     '--disable-gpu',
     '--no-sandbox',
+    '--allow-file-access-from-files',
     '--window-size=900,1273',
     '--force-device-scale-factor=2',
     `--screenshot=${QA_PNG_OUT}`,
@@ -55,8 +74,8 @@ async function main() {
   ], { stdio: 'inherit' });
   console.log(`PDF_QA_PNG: ${QA_PNG_OUT}`);
 
-  if (pageCount !== 1) {
-    throw new Error(`Expected exact 1-page PDF, got ${pageCount} pages`);
+  if (pageCount !== 2) {
+    throw new Error(`Expected exact 2-page PDF, got ${pageCount} pages`);
   }
 }
 
